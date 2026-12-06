@@ -1,0 +1,49 @@
+{
+  "benchmark": "NyayaRakshak BNS statutory retrieval benchmark",
+  "dataset": "bns_100_query_benchmark.csv",
+  "api_base_url": "http://127.0.0.1:8000",
+  "generated_at_utc": "2026-11-21T11:32:45.549838+00:00",
+  "dataset_rows": 100,
+  "unique_query_ids_attempted": 100,
+  "evaluation_attempts": 327,
+  "total_attempts_across_runs": 327,
+  "chat_requests_sent": 318,
+  "successful_queries": 100,
+  "failed_queries": 0,
+  "failure_ids": [],
+  "retrieval_metric_denominator": "successful API queries only; failures reported separately",
+  "mean_retrieval_precision": 0.142877,
+  "mean_retrieval_recall": 0.96,
+  "mean_retrieval_f1": 0.248196,
+  "retrieval_hit_rate": 0.96,
+  "all_expected_sections_retrieved_rate": 0.96,
+  "retrieval_hit_count": 96,
+  "all_expected_sections_retrieved_count": 96,
+  "latency_seconds": {
+    "mean_end_to_end_successful": 16.370959,
+    "median_end_to_end_successful": 15.332552,
+    "p95_end_to_end_successful": 29.313353,
+    "mean_chat_api_successful": 16.342433
+  },
+  "metric_definitions": {
+    "precision": "|retrieved ∩ expected| / |retrieved|; 0 if no section retrieved",
+    "recall": "|retrieved ∩ expected| / |expected|",
+    "f1": "harmonic mean of per-query precision and recall; 0 if both are 0",
+    "retrieval_hit_rate": "successful queries with at least one expected section / successful queries",
+    "all_expected_sections_retrieved_rate": "successful queries retrieving every expected section / successful queries",
+    "latency": "wall-clock time from starting /new-chat through completion of /chat; failed rows excluded from aggregates"
+  },
+  "manual_evaluation": {
+    "answer_correct": "left blank for human legal review",
+    "citation_supported": "left blank for human review against cited source text",
+    "grounded": "left blank for human review comparing answer claims with retrieved context"
+  },
+  "scope_note": "BNS statutory retrieval only; not a Supreme Court judgment retrieval benchmark.",
+  "limitations": [
+    "Section extraction relies on section_number metadata or explicit section labels in citation source/snippet.",
+    "Citations without an explicit BNS section identifier are not counted as section retrievals.",
+    "Retrieval metrics do not establish legal answer correctness, citation support, or groundedness.",
+    "Independently verify all gold mappings and reference answers against the official bare Act before publication."
+  ],
+  "not_attempted_ids": []
+}
