@@ -135,11 +135,3 @@ python evaluate_rag_100.py
 ```
 
 ---
-
-## Authors
-
-* **K. S. Shashikala** — Department of AI & ML, New Horizon College of Engineering, Bangalore, India
-* **A. Navin** — Department of AI & ML, New Horizon College of Engineering, Bangalore, India
-* **Ayush Roy** — Department of AI & ML, New Horizon College of Engineering, Bangalore, India
-* **K. L. Sudheer Reddy** — Department of AI & ML, New Horizon College of Engineering, Bangalore, India
-* **C. Yashwanth** — Department of AI & ML, New Horizon College of Engineering, Bangalore, India
