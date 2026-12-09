@@ -1,26 +1,30 @@
 :root {
-  --bg-main: #212121;
-  --bg-sidebar: #171717;
-  --bg-sidebar-hover: #212121;
-  --bg-sidebar-active: #2f2f2f;
-  --bg-composer: #2f2f2f;
-  --bg-user-bubble: #303030;
-  --bg-card: #262626;
-  
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-composer: rgba(255, 255, 255, 0.14);
-  --border-composer-focus: rgba(255, 255, 255, 0.28);
-  
-  --text-primary: #ececec;
-  --text-secondary: #b4b4b4;
-  --text-muted: #8e8e8e;
-  --text-dim: #676767;
-  
-  --btn-send-active: #ffffff;
-  --btn-send-active-icon: #000000;
-  --btn-send-disabled: #424242;
-  --btn-send-disabled-icon: #171717;
-  
+  /* Oxblood & Cream theme (light) */
+  --bg-main: #F7F3EC;
+  --bg-sidebar: #EFE8DC;
+  --bg-sidebar-hover: #E7DED0;
+  --bg-sidebar-active: #E2D6C4;
+  --bg-composer: #FFFFFF;
+  --bg-user-bubble: #EDE4D6;
+  --bg-card: #FFFFFF;
+
+  --border-subtle: #E2D9CB;
+  --border-composer: #D6CBB9;
+  --border-composer-focus: #7A2E2E;
+
+  --text-primary: #2A2522;
+  --text-secondary: #4E4640;
+  --text-muted: #7A7068;
+  --text-dim: #A39A90;
+
+  --accent: #7A2E2E;
+  --accent-hover: #5F2222;
+
+  --btn-send-active: #7A2E2E;
+  --btn-send-active-icon: #FFFFFF;
+  --btn-send-disabled: #E2D9CB;
+  --btn-send-disabled-icon: #A39A90;
+
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", Menlo, Consolas, Monaco, monospace;
 }
@@ -48,7 +52,7 @@ html, body {
   display: flex;
 }
 
-/* ChatGPT style thin scrollbars */
+/* Thin scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -59,10 +63,99 @@ html, body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: #D6CBB9;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: #7A2E2E;
+}
+
+::selection {
+  background: rgba(122, 46, 46, 0.18);
+  color: #2A2522;
+}
+
+/* ------------------------------------------------------------------
+   Readability fix for the light theme.
+   App.css still has light text colours from the old dark theme, so
+   these rules force dark, readable text everywhere inside the app.
+   ------------------------------------------------------------------ */
+#root,
+#root * {
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+#root ::placeholder {
+  color: var(--text-muted) !important;
+}
+
+#root textarea,
+#root input {
+  background-color: transparent;
+}
+
+/* code blocks and inline code */
+#root pre,
+#root code {
+  background-color: #EFE8DC !important;
+  color: #2A2522 !important;
+}
+
+/* links and section headings get the oxblood accent */
+#root a,
+#root h1,
+#root h2,
+#root h3 {
+  color: var(--accent) !important;
+}
+
+/* send button keeps a white arrow on the oxblood background */
+#root button[class*="send" i],
+#root button[class*="send" i] * {
+  color: #FFFFFF !important;
+}
+
+/* small grey labels (timestamps, footer note, "RECENT CONSULTATIONS") */
+#root small,
+#root footer,
+#root footer * {
+  color: var(--text-muted) !important;
+}
+
+/* ------------------------------------------------------------------
+   Citation / sources panel fix.
+   App.css gives this panel hard-coded dark backgrounds, so these
+   rules repaint it in the light theme.
+   ------------------------------------------------------------------ */
+#root [class*="source" i],
+#root [class*="citation" i],
+#root [class*="panel" i],
+#root [class*="card" i],
+#root [class*="chunk" i],
+#root [class*="reference" i],
+#root details,
+#root summary {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* inner items of the panel sit slightly darker than the panel itself */
+#root [class*="source" i] [class*="source" i],
+#root [class*="source" i] [class*="item" i],
+#root [class*="citation" i] [class*="item" i],
+#root [class*="panel" i] [class*="item" i] {
+  background-color: #FBF8F3 !important;
+}
+
+/* "Verified sources" toggle pill / buttons inside the panel */
+#root [class*="toggle" i],
+#root [class*="chip" i],
+#root [class*="badge" i],
+#root [class*="pill" i],
+#root summary {
+  background-color: #EFE8DC !important;
+  color: var(--accent) !important;
 }
